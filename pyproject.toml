@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linear-models-workbench"
+version = "1.0.0"
+description = "From-scratch linear, polynomial, regularized, and logistic models with reference checks"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "Sabahattin Akal"}]
+keywords = ["linear-regression", "ridge", "lasso", "elastic-net", "logistic-regression"]
+dependencies = [
+  "joblib>=1.3,<2",
+  "matplotlib>=3.8,<4",
+  "numpy>=1.24,<3",
+  "scikit-learn>=1.4,<2",
+]
+
+[project.optional-dependencies]
+web = ["fastapi>=0.115,<1", "uvicorn[standard]>=0.30,<1"]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+linear-models-workbench = "linear_models_workbench.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/SabahattinAkal/linear-models-workbench"
+Issues = "https://github.com/SabahattinAkal/linear-models-workbench/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
