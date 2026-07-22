@@ -23,6 +23,13 @@ multicollinear feature. Hyperparameters are chosen through five-fold
 cross-validation on the training partition only; the test partition is used
 once for the published MAE, RMSE, and R².
 
+| Held-out model | MAE | RMSE | R² | Selected alpha |
+|---|---:|---:|---:|---:|
+| OLS | 14.946 | 18.422 | 0.98418 | 0 |
+| Ridge | 14.963 | 18.442 | 0.98415 | 0.001 |
+| Lasso | 15.008 | 18.491 | 0.98407 | 0.300 |
+| Elastic Net | 14.956 | 18.430 | 0.98417 | 0.001 |
+
 ![Regularization coefficient paths](artifacts/demo/regularization-paths.png)
 
 Coefficient paths show the central difference between penalties: Ridge shrinks
@@ -32,6 +39,17 @@ combines both behaviours.
 ![Polynomial complexity comparison](artifacts/demo/polynomial-comparison.png)
 
 ![Logistic diagnostics](artifacts/demo/logistic-diagnostics.png)
+
+| Logistic held-out metric | Value |
+|---|---:|
+| ROC-AUC | 0.8304 |
+| Log loss | 0.5210 |
+| Accuracy | 0.7511 |
+| F1 | 0.7282 |
+
+The degree-2 polynomial achieved held-out R² `0.8371`, compared with `0.5553`
+for degree 1 and `0.8230` for degree 5, illustrating both underfitting and the
+beginning of unnecessary model complexity.
 
 All selected alphas, fold scores, metrics, coefficient counts, reference-model
 deltas, generator coefficients, and seed are committed in
@@ -46,7 +64,7 @@ deltas, generator coefficients, and seed are committed in
 | Ridge | Proximal-gradient engine with L2 only | Shrink correlated coefficients |
 | Lasso | Proximal soft-thresholding with L1 only | Sparse feature selection |
 | Elastic Net | L1 + L2 proximal updates | Sparse, stable grouped shrinkage |
-| Logistic regression | Batch gradient descent | Calibrated binary probabilities |
+| Logistic regression | Batch gradient descent | Binary class probabilities |
 
 The intercept is never regularized. Feature scaling is fit only on the training
 partition. Classification probabilities are clipped only while evaluating log
@@ -82,8 +100,8 @@ ambiguous dataset license is involved.
 ## Evaluation flow
 
 ```text
-generated dataset
-  └── chronological-independent train/test split
+generated independent-sample dataset
+  └── reproducible shuffled train/test split
         ├── train-only scaler
         ├── five-fold CV ──> choose penalty strength
         └── fit final model
